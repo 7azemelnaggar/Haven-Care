@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the Haven Care doctors and find a specialist who is right for you.">
+  <title>Our doctors — Haven Care</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23a68845' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M50 10v80M15 30l70 40M15 70l70-40'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header inner-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span> HAVEN<span class="brand-light">CARE</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="doctors.html">Our doctors</a><a href="about.html">About us</a><a href="about.html#contact">Contact</a><a href="#locations">Locations</a></nav><div class="header-actions"><button class="theme-toggle" aria-label="Switch to dark theme" title="Toggle light and dark theme"><span>☾</span></button><a class="button button-small button-dark" href="appointment.html">Book appointment <span>↗</span></a></div></header>
+  <main>
+    <section class="page-hero doctors-hero"><div class="page-hero-copy"><p class="eyebrow">Meet your care team</p><h1>Good people.<br><em>Exceptional care.</em></h1><p>Find a doctor who listens, understands, and is ready to help you feel your best.</p></div></section>
+    <section class="doctors-page section-wrap">
+      <div class="doctor-search"><div><p class="eyebrow">Our physicians</p><h2>Care starts with the right connection.</h2></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="doctorSearch" type="search" placeholder="Search name or specialty" aria-label="Search doctors"></label></div>
+      <div class="filter-row" aria-label="Filter doctors by specialty"><button class="filter-button selected" data-filter="all">All doctors</button><button class="filter-button" data-filter="Primary care">Primary care</button><button class="filter-button" data-filter="Cardiology">Cardiology</button><button class="filter-button" data-filter="Family medicine">Family medicine</button></div>
+      <div class="doctor-grid">
+        <article class="doctor-card" data-specialty="Primary care" data-name="Maya Patel"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85" alt="Dr. Maya Patel"><div class="doctor-card-body"><p class="eyebrow">Primary care</p><h3>Dr. Maya Patel</h3><p>Internal Medicine · 12 years experience</p><div class="doctor-meta"><span>★★★★★ <b>4.9</b> (128)</span><a href="doctor.html?id=maya-patel">View profile ↗</a></div></div></article>
+        <article class="doctor-card" data-specialty="Cardiology" data-name="Daniel Brooks"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85" alt="Dr. Daniel Brooks"><div class="doctor-card-body"><p class="eyebrow">Cardiology</p><h3>Dr. Daniel Brooks</h3><p>Cardiology · 15 years experience</p><div class="doctor-meta"><span>★★★★★ <b>5.0</b> (96)</span><a href="doctor.html?id=daniel-brooks">View profile ↗</a></div></div></article>
+        <article class="doctor-card" data-specialty="Family medicine" data-name="Elena Rivera"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=85" alt="Dr. Elena Rivera"><div class="doctor-card-body"><p class="eyebrow">Family medicine</p><h3>Dr. Elena Rivera</h3><p>Family Medicine · 10 years experience</p><div class="doctor-meta"><span>★★★★★ <b>4.9</b> (84)</span><a href="doctor.html?id=elena-rivera">View profile ↗</a></div></div></article>
+        <article class="doctor-card" data-specialty="Primary care" data-name="Samir Chen"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=85" alt="Dr. Samir Chen"><div class="doctor-card-body"><p class="eyebrow">Primary care</p><h3>Dr. Samir Chen</h3><p>Internal Medicine · 8 years experience</p><div class="doctor-meta"><span>★★★★★ <b>4.8</b> (72)</span><a href="doctor.html?id=samir-chen">View profile ↗</a></div></div></article>
+        <article class="doctor-card" data-specialty="Cardiology" data-name="Amelia Stone"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=85" alt="Dr. Amelia Stone"><div class="doctor-card-body"><p class="eyebrow">Cardiology</p><h3>Dr. Amelia Stone</h3><p>Cardiology · 11 years experience</p><div class="doctor-meta"><span>★★★★★ <b>4.9</b> (67)</span><a href="doctor.html?id=amelia-stone">View profile ↗</a></div></div></article>
+        <article class="doctor-card" data-specialty="Family medicine" data-name="Noah Williams"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=85" alt="Dr. Noah Williams"><div class="doctor-card-body"><p class="eyebrow">Family medicine</p><h3>Dr. Noah Williams</h3><p>Family Medicine · 9 years experience</p><div class="doctor-meta"><span>★★★★★ <b>5.0</b> (103)</span><a href="doctor.html?id=noah-williams">View profile ↗</a></div></div></article>
+      </div>
+      <p class="empty-state" hidden>No doctors match your search. Try another name or specialty.</p>
+    </section>
+    <section class="location-strip section-wrap" id="locations"><div><p class="eyebrow">Care close to home</p><h2>Visit us in your neighborhood.</h2><p>Three welcoming clinics, one connected care team.</p></div><a class="button button-outline" href="about.html#locations">Explore locations ↗</a></section>
+  </main>
+  <footer class="simple-footer"><span>© 2026 Haven Care. Made with care.</span><a href="index.html">Return home ↑</a></footer>
+</body>
+</html>

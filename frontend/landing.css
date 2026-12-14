@@ -1,0 +1,141 @@
+/* Landing page — rebuilt from the "Premium Stays" Figma frame (1280 × 4888), light + dark.
+   Every element is placed with the frame's own coordinates so the page matches the design 1:1. */
+@font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #F7F7F7; --ink: #1D1D1D; --ink-soft: #2A2A2A; --gold: #FFA600; --gold-soft: #FFC964;
+  --panel: #ECECEC; --card: #ECECEC; --cta: #E2E2E2; --btn: #1D1D1D; --btn-ink: #FFFFFF;
+  --dot: #C9C9C9; --faq-a: #1D1D1D; --years-n: #2C2C2C; --loc-name: #9B9B9B; --loc-find: #7C7C7C;
+  --av-border: #1D1D1D; --arrow-bg: #1D1D1D; --arrow-ink: #FFFFFF; --g-bg: #1D1D1D;
+  --serif: "DM Serif Display", "Times New Roman", serif;
+  --sans: "Manrope", "Segoe UI", Arial, sans-serif;
+}
+body.theme-dark {
+  color-scheme: dark;
+  --bg: #23262D; --ink: #F5F5F5; --ink-soft: #DFDFE0; --panel: #373A40; --card: #606267; --cta: #393B42;
+  --btn: #FFFFFF; --btn-ink: #000000; --dot: #525459; --faq-a: #B6B6B6; --years-n: #FFFFFF;
+  --loc-name: #FFFFFF; --loc-find: #9EA0A3; --av-border: #FFFFFF; --arrow-bg: #FFFFFF; --arrow-ink: #23262D; --g-bg: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body.ps-body { background: var(--bg); color: var(--ink); font-family: var(--sans); margin: 0; min-width: 1280px; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+.ps-page { height: 4888px; margin: 0 auto; overflow: hidden; position: relative; width: 1280px; }
+.ps-t { margin: 0; position: absolute; white-space: normal; }
+
+/* ----- hero + header (0 – 785) ----- */
+.ps-hero { background-color: #3a3631; background-position: center; background-size: cover; color: #fff; height: 785px; left: 0; position: absolute; top: 0; width: 1280px; }
+.ps-logo { color: #fff; font-family: "EB Garamond", serif; font-size: 34px; left: 60px; letter-spacing: .02em; line-height: 44px; top: 52px; }
+.ps-nav a { color: #fff; font-family: "EB Garamond", serif; font-size: 21.2px; line-height: 30px; position: absolute; top: 57px; transition: opacity .2s; }
+.ps-nav a:hover { opacity: .75; }
+.ps-book { background: #fff; border-radius: 2px; color: #23262D; font-size: 14px; font-weight: 600; height: 42px; left: 1122px; line-height: 42px; position: absolute; text-align: center; top: 54px; width: 99px; }
+.ps-book:hover { background: #ececec; }
+.ps-hero-line { background: rgba(255,255,255,.3); height: 1px; left: 60px; position: absolute; top: 133px; width: 1161px; }
+.ps-hero-title { color: #fff; font-family: var(--serif); font-size: 44px; font-weight: 400; left: 0; letter-spacing: -.0083em; line-height: 60px; text-align: center; top: 320px; white-space: nowrap; width: 1280px; }
+.ps-hero-sub { color: #fff; font-size: 21px; font-weight: 500; left: 0; letter-spacing: .064em; line-height: 32px; text-align: center; top: 401px; white-space: nowrap; width: 1280px; }
+.ps-scroll { height: 24px; left: 629px; position: absolute; top: 728px; width: 24px; display: flex; align-items: center; justify-content: center; }
+
+/* ----- about (800 – 1100) ----- */
+.ps-bracket { border: 3px solid var(--gold-soft); height: 107px; position: absolute; top: 926px; width: 60px; }
+.ps-bracket-l { border-right: 0; left: 83px; }
+.ps-bracket-r { border-left: 0; left: 218px; }
+.ps-years-n { color: var(--years-n); font-size: 43px; font-weight: 700; left: 106px; line-height: 50px; top: 954px; }
+.ps-years-t { color: var(--ink); font-family: "Playfair Display", serif; font-size: 15px; left: 169px; line-height: 18px; top: 962px; }
+.ps-label { color: var(--gold); font-family: "Raleway", sans-serif; font-size: 16.5px; font-weight: 400; letter-spacing: .2em; white-space: nowrap; }
+.ps-label-s { font-size: 16.6px; letter-spacing: .115em; }
+.ps-h2 { color: var(--ink); font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: -.01em; }
+.ps-h2-s { font-size: 22.4px; letter-spacing: -.02em; }
+.ps-about-p { color: var(--ink); font-size: 16px; font-weight: 400; line-height: 31.4px; }
+
+/* ----- four image cards (1263 – 1636) ----- */
+.ps-card { background: #4a4a4e; display: block; height: 373px; overflow: hidden; position: absolute; top: 1263px; width: 254px; }
+.ps-card img { height: 373px; object-fit: cover; width: 254px; }
+.ps-card::after { background: linear-gradient(rgba(0,0,0,0) 45%, rgba(0,0,0,.28)); content: ""; inset: 0; position: absolute; }
+.ps-card span { color: #fff; font-family: var(--serif); font-size: 22px; left: 0; line-height: 30px; position: absolute; text-align: center; top: 170px; width: 254px; z-index: 1; }
+
+/* ----- services (1700 – 2420) ----- */
+.ps-service { height: 120px; position: absolute; text-align: center; width: 240px; }
+.ps-service .ps-icon { display: block; margin: 0 auto; }
+.ps-service h3 { color: var(--ink); font-family: var(--serif); font-size: 18px; font-weight: 400; left: 0; line-height: 24px; margin: 0; position: absolute; width: 240px; }
+.ps-service p { color: var(--ink-soft); font-size: 11px; left: 4px; line-height: 19px; margin: 0; position: absolute; width: 232px; }
+.ps-r1 h3 { top: 44px; } .ps-r1 p { top: 79.5px; }
+.ps-r2 h3 { top: 46px; } .ps-r2 p { top: 81.5px; }
+.ps-r3 h3 { top: 45px; } .ps-r3 p { top: 80.5px; }
+body.theme-dark .ps-r3 { visibility: hidden; } /* the dark Figma frame shows only two rows */
+
+/* ----- why choose us (2491 – 2928) ----- */
+.ps-why-img { height: 438px; left: 70px; position: absolute; top: 2491px; width: 471px; }
+.ps-why-img img { height: 438px; object-fit: cover; width: 471px; }
+.ps-laurel { left: 389px; position: absolute; top: 27px; }
+.ps-faq { left: 588px; position: absolute; top: 2596px; width: 622px; }
+.ps-faq-item { background: var(--panel); margin-bottom: 20px; position: relative; }
+.ps-faq-item summary { align-items: center; color: var(--ink); cursor: pointer; display: flex; font-size: 16px; font-weight: 500; height: 52px; list-style: none; padding-left: 24px; }
+.ps-faq-item summary::-webkit-details-marker { display: none; }
+.ps-chev { color: var(--ink); display: flex; position: absolute; right: 35px; top: 21px; }
+.ps-faq-item:not([open]) .ps-chev-r, .ps-faq-item[open] .ps-chev-d { display: none; }
+.ps-faq-item[open] .ps-chev-r { top: 17px; right: 39px; }
+.ps-faq-item p { color: var(--faq-a); font-size: 14px; line-height: 22px; margin: 0; padding: 0 70px 17px 24px; }
+
+/* ----- testimonials (3057 – 3430) ----- */
+.ps-arrow { align-items: center; background: var(--arrow-bg); border: 0; border-radius: 50%; color: var(--arrow-ink); cursor: pointer; display: flex; height: 29px; justify-content: center; padding: 0; position: absolute; top: 3083px; width: 29px; }
+.ps-review { background: var(--card); height: 229px; position: absolute; top: 3146px; width: 542px; }
+.ps-av { border: 2px solid var(--av-border); border-radius: 50%; box-shadow: 0 3px 6px rgba(0,0,0,.25); height: 75px; left: 18px; object-fit: cover; position: absolute; top: 28px; width: 75px; }
+.ps-av-ph { align-items: center; background: #d9d9d9; color: #1D1D1D; display: flex; font-family: var(--serif); font-size: 30px; justify-content: center; }
+.ps-g { align-items: center; background: var(--g-bg); border-radius: 50%; display: flex; height: 44px; justify-content: center; left: 479px; position: absolute; top: 20px; width: 44px; }
+.ps-g svg { height: 26px; width: 26px; }
+.ps-review h3 { color: var(--ink); font-size: 26px; font-weight: 500; left: 119px; line-height: 30px; margin: 0; position: absolute; top: 27px; }
+.ps-meta { color: var(--ink); font-family: "Raleway", sans-serif; font-size: 14px; left: 119px; line-height: 20px; margin: 0; position: absolute; top: 67px; white-space: nowrap; }
+.ps-meta b { font-family: var(--sans); font-weight: 700; margin-left: 4px; }
+.ps-stars { align-items: center; display: flex; gap: 1.2px; left: 119px; position: absolute; top: 98px; }
+.ps-stars span { color: var(--ink); font-size: 12px; margin-left: 10px; }
+.ps-rtext { color: var(--ink); font-family: "Raleway", sans-serif; font-size: 15px; left: 119px; line-height: 30px; margin: 0; position: absolute; top: 138px; width: 360px; }
+.ps-review-b .ps-rtext { font-family: var(--sans); font-weight: 500; font-size: 14.5px; top: 137px; }
+.ps-dots { display: flex; gap: 9px; left: 589px; position: absolute; top: 3416px; }
+.ps-dots button { background: var(--dot); border: 0; border-radius: 6px; cursor: pointer; height: 12px; padding: 0; width: 12px; }
+.ps-dots button.on { background: var(--ink); width: 38px; }
+
+/* ----- service areas (3524 – 4330) ----- */
+.ps-areas-p { color: var(--ink); font-family: "Raleway", sans-serif; font-size: 16.5px; line-height: 27px; }
+.ps-loc { object-fit: cover; position: absolute; z-index: 1; }
+.ps-loc-c { height: 467px; left: 398px; top: 3782px; width: 663px; }
+.ps-loc-l { height: 317px; left: 0; top: 4010px; width: 107px; }
+.ps-loc-r { height: 467px; left: 1173px; top: 3845px; width: 107px; }
+.ps-loc-line { background: var(--ink); height: 1px; left: 107px; position: absolute; top: 4160px; width: 1066px; }
+.ps-loc-mark { background: var(--ink); height: 7px; left: 304px; position: absolute; top: 4157px; width: 30px; }
+.ps-loc-name { color: var(--loc-name); font-family: var(--serif); font-size: 44px; letter-spacing: -.01em; z-index: 2; white-space: nowrap; }
+.ps-loc-find { color: var(--loc-find); font-family: var(--serif); font-size: 28px; letter-spacing: -.01em; white-space: nowrap; }
+
+/* ----- call to action (4446 – 4612) ----- */
+.ps-cta { background: var(--cta); border-radius: 10px 10px 0 0; height: 200px; left: 112px; position: absolute; top: 4446px; width: 1056px; }
+.ps-cta-p { color: var(--ink); font-size: 18px; font-weight: 600; left: 56px !important; top: 51.5px !important; }
+.ps-cta-btn { background: var(--btn); border-radius: 2px; color: var(--btn-ink); font-size: 15px; font-weight: 600; height: 42px; left: 663px; line-height: 42px; position: absolute; text-align: center; top: 62px; width: 351px; }
+.ps-cta-btn:hover { opacity: .88; }
+
+/* ----- footer (4612 – 4888) ----- */
+.ps-footer { background: #fff; color: #393C42; height: 276px; left: 0; position: absolute; top: 4612px; width: 1280px; }
+.ps-flogo { color: #393C42; font-family: "Playfair Display", serif; font-size: 34px; left: 70px; line-height: 48px; top: 74px; }
+.ps-fl { list-style: none; margin: 0; padding: 0; position: absolute; top: 26px; }
+.ps-fl li { font-size: 16px; font-weight: 500; height: 46px; line-height: 46px; padding-left: 20px; position: relative; white-space: nowrap; }
+.ps-fl li::before { background: #393C42; content: ""; height: 3px; left: 2px; position: absolute; top: 21.5px; width: 3px; }
+.ps-fl a:hover, .ps-fc a:hover { text-decoration: underline; }
+.ps-fc { position: absolute; top: 26px; }
+.ps-fc h3 { font-size: 16px; font-weight: 700; height: 46px; line-height: 46px; margin: 0; white-space: nowrap; }
+.ps-fc p { align-items: center; display: flex; font-size: 16px; font-weight: 500; gap: 7px; height: 46px; margin: 0; white-space: nowrap; }
+.ps-fbar { background: #23262D; bottom: 0; color: #CFCFCF; height: 87px; left: 0; position: absolute; width: 1280px; }
+.ps-fbar > p { font-size: 19.5px; left: 70px; line-height: 87px; margin: 0; position: absolute; }
+.ps-soc a { align-items: center; background: #fff; border-radius: 50%; color: #23262D; display: flex; height: 41px; justify-content: center; position: absolute; top: 23px; width: 41px; }
+
+/* ----- theme switch (not part of the frame) ----- */
+.ps-theme { align-items: center; background: var(--btn); border: 0; border-radius: 50%; bottom: 24px; box-shadow: 0 4px 14px rgba(0,0,0,.3); color: var(--btn-ink); cursor: pointer; display: flex; font-size: 20px; height: 46px; justify-content: center; padding: 0; position: fixed; right: 24px; width: 46px; z-index: 20; }
+body.theme-dark .ps-theme { background: #FFFFFF; color: #23262D; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

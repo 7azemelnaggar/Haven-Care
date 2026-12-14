@@ -1,0 +1,93 @@
+/* Styles for pages added after phase 1 base (register, etc.) — kept separate to avoid merge conflicts */
+.portal-form .form-row label { margin-bottom: 17px; }
+.terms-label { margin: 4px 0 20px; }
+.portal-message.is-error { border-left: 3px solid #b3423a; }
+.portal-message.is-success { border-left: 3px solid #4f8a5b; }
+.portal-image-register { background-image: linear-gradient(0deg, rgba(20,25,24,.8), rgba(20,25,24,.06)), url("https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1400&q=85"); }
+@media (max-width: 760px) { .portal-form .form-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* ---------- Doctor profile page ---------- */
+.doctor-profile-page { padding: 50px 0 100px; }
+.back-link { color: var(--muted); display: inline-block; font-size: 12px; margin-bottom: 30px; }
+.back-link:hover { color: var(--gold-deep); }
+.profile-layout { align-items: start; display: grid; gap: 70px; grid-template-columns: .85fr 1.15fr; }
+.profile-photo img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.profile-info h1 { font-family: var(--serif); font-size: clamp(38px, 4vw, 56px); margin: 0 0 10px; }
+.profile-title { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.profile-rating { font-size: 12px; margin: 0 0 26px; }
+.profile-rating .stars { display: inline; margin: 0 6px 0 0; }
+.profile-bio { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 0 0 34px; max-width: 560px; }
+.profile-info h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+.profile-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 0 34px; padding: 0; }
+.profile-chips li { background: var(--surface-alt); font-size: 12px; padding: 9px 16px; }
+.profile-facts { border-top: 1px solid var(--line); display: grid; gap: 0; margin: 0 0 36px; }
+.profile-facts > div { border-bottom: 1px solid var(--line); display: grid; gap: 20px; grid-template-columns: 120px 1fr; padding: 14px 0; }
+.profile-facts dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.profile-facts dd { font-size: 13px; margin: 0; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.profile-related { border-top: 1px solid var(--line); margin-top: 80px; padding-top: 40px; }
+.related-list { display: flex; flex-wrap: wrap; gap: 20px; }
+.related-list a { align-items: center; background: var(--surface); display: flex; gap: 16px; padding: 12px 22px 12px 12px; }
+.related-list img { height: 64px; object-fit: cover; width: 64px; }
+.related-list strong, .related-list small { display: block; }
+.related-list strong { font-size: 14px; }
+.related-list small { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.profile-missing { margin: 60px auto; max-width: 520px; text-align: center; }
+.profile-missing h1 { font-family: var(--serif); font-size: 40px; margin: 0 0 16px; }
+.profile-missing p:not(.eyebrow) { color: var(--muted); margin-bottom: 28px; }
+@media (max-width: 760px) {
+  .doctor-profile-page { padding: 30px 0 70px; }
+  .profile-layout { gap: 32px; grid-template-columns: 1fr; }
+  .profile-photo img { aspect-ratio: 1 / 1; }
+  .profile-facts > div { gap: 6px; grid-template-columns: 1fr; }
+  .profile-actions .button { width: 100%; }
+}
+
+/* ---------- Appointment confirmation summary ---------- */
+.booking-summary { border-top: 1px solid var(--line); margin: 22px 0 26px; }
+.booking-summary > div { border-bottom: 1px solid var(--line); display: grid; gap: 14px; grid-template-columns: 110px 1fr; padding: 12px 0; }
+.booking-summary dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.booking-summary dd { font-size: 13px; margin: 0; }
+
+/* ---------- Patient appointments dashboard ---------- */
+.my-appointments-page { padding: 64px 0 100px; min-height: 65vh; }
+.appointments-heading { align-items: end; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; margin-bottom: 42px; }
+.appointments-heading h1, .appointments-empty h1 { font-family: var(--serif); font-size: clamp(38px, 5vw, 58px); margin: 0 0 12px; }
+.appointments-heading h1 em { color: var(--gold-deep); font-weight: 400; }
+.appointments-heading p:not(.eyebrow), .appointments-empty p { color: var(--muted); line-height: 1.7; }
+.appointment-stats { display: grid; gap: 16px; grid-template-columns: repeat(3,1fr); margin-bottom: 54px; }
+.appointment-stats article { background: var(--surface-alt); padding: 24px; }
+.appointment-stats strong, .appointment-stats span { display: block; }
+.appointment-stats strong { font-family: var(--serif); font-size: 34px; margin-bottom: 5px; }
+.appointment-stats span { color: var(--muted); font-size: 12px; }
+.appointments-list-heading { border-bottom: 1px solid var(--line); margin-bottom: 10px; padding-bottom: 16px; }
+.appointments-list-heading h2 { font-family: var(--serif); font-size: 30px; margin: 0; }
+.appointment-record { align-items: center; border-bottom: 1px solid var(--line); display: grid; gap: 22px; grid-template-columns: 1.1fr 1.5fr auto; padding: 24px 0; }
+.appointment-record h3 { font-family: var(--serif); font-size: 21px; margin: 12px 0 4px; }
+.appointment-record p { color: var(--muted); font-size: 12px; margin: 0; }
+.appointment-record dl { display: grid; gap: 10px 18px; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; }
+.appointment-record dl > div { min-width: 0; }
+.appointment-record dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.appointment-record dd { font-size: 12px; margin: 4px 0 0; overflow-wrap: anywhere; }
+.booking-reference { font-size: 11px; font-weight: 700; letter-spacing: .08em; margin-right: 10px; }
+.booking-status { border: 1px solid var(--line); display: inline-block; font-size: 10px; padding: 4px 8px; }
+.booking-status.pending { color: #9a6b24; }
+.booking-status.cancelled { color: #b3423a; }
+.booking-status.completed { color: #4f8a5b; }
+.cancel-booking { cursor: pointer; white-space: nowrap; }
+.appointments-empty { margin: 70px auto; max-width: 620px; text-align: center; }
+.appointments-empty h3 { font-family: var(--serif); font-size: 26px; }
+.appointments-empty .button { margin-top: 14px; }
+@media(max-width:850px) { .appointment-record { align-items: start; grid-template-columns: 1fr 1fr; } .appointment-record .cancel-booking { grid-column: 1/-1; justify-self: start; } }
+@media(max-width:600px) { .my-appointments-page { padding: 38px 0 70px; } .appointment-stats { gap: 8px; } .appointment-stats article { padding: 15px 12px; } .appointment-stats strong { font-size: 27px; } .appointment-record { grid-template-columns: 1fr; gap: 14px; } .appointment-record dl { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Legal page ---------- */
+.legal-page { max-width: 860px; padding: 64px 0 110px; }
+.legal-page h1 { font-family: var(--serif); font-size: clamp(36px, 4.5vw, 54px); margin: 0 0 22px; }
+.legal-demo { background: var(--surface-alt); border-left: 3px solid var(--gold-deep); font-size: 13px; line-height: 1.7; margin: 0 0 28px; padding: 16px 20px; }
+.legal-toc { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 14px; }
+.legal-toc a { border-bottom: 1px solid var(--gold); font-size: 13px; padding-bottom: 3px; }
+.legal-page section { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 34px; scroll-margin-top: 20px; }
+.legal-page h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 14px; }
+.legal-page p, .legal-page li { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.legal-page ul { margin: 0 0 16px; padding-left: 20px; }

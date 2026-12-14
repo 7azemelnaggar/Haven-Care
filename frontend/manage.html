@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, edit and remove Haven Care doctors.">
+  <title>Manage doctors — Haven Care</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23a68845' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M50 10v80M15 30l70 40M15 70l70-40'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="manage.css">
+  <script src="script.js" defer></script><script src="api.js" defer></script><script src="manage.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header inner-header"><a class="brand" href="index.html"><span class="brand-mark">✳</span> HAVEN<span class="brand-light">CARE</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="doctors.html">Our doctors</a><a href="about.html">About us</a><a href="about.html#contact">Contact</a><a href="doctors.html#locations">Locations</a></nav><div class="header-actions"><button class="theme-toggle" aria-label="Switch to dark theme" title="Toggle light and dark theme"><span>☾</span></button><a class="button button-small button-dark" href="appointment.html">Book appointment <span>↗</span></a></div></header>
+
+  <main class="manage-page section-wrap">
+    <header class="manage-heading">
+      <div><p class="eyebrow">Admin</p><h1>Manage <em>doctors.</em></h1><p>Add new doctors, update their details or remove them. Every change is saved in the database.</p></div>
+    </header>
+
+    <p class="manage-message" id="manageMessage" role="status" aria-live="polite" hidden></p>
+
+    <div class="manage-layout">
+      <section class="manage-form-wrap" aria-labelledby="formTitle">
+        <form id="doctorForm" class="appointment-form manage-form">
+          <p class="eyebrow" id="formMode">New doctor</p>
+          <h2 id="formTitle">Add a doctor</h2>
+
+          <label>Full name *<input name="name" type="text" maxlength="80" placeholder="Dr. First Last" required></label>
+          <div class="form-row">
+            <label>Specialty *<input name="specialty" type="text" list="specialtyList" maxlength="60" placeholder="e.g. Cardiology" required></label>
+            <label>Title<input name="title" type="text" maxlength="80" placeholder="e.g. Internal Medicine"></label>
+          </div>
+          <datalist id="specialtyList"><option value="Primary care"><option value="Cardiology"><option value="Family medicine"></datalist>
+          <div class="form-row form-row-3">
+            <label>Years of experience *<input name="years" type="number" min="0" max="70" step="1" required></label>
+            <label>Rating (0–5)<input name="rating" type="number" min="0" max="5" step="0.1"></label>
+            <label>Reviews<input name="reviews" type="number" min="0" step="1"></label>
+          </div>
+          <div class="form-row">
+            <label>Clinic *<input name="clinic" type="text" maxlength="60" placeholder="e.g. Smouha" required></label>
+            <label>Working days<input name="days" type="text" maxlength="60" placeholder="Mon · Wed · Fri"></label>
+          </div>
+          <div class="form-row">
+            <label>Languages<input name="languages" type="text" maxlength="80" placeholder="Arabic, English"></label>
+            <label>Photo URL<input name="photo" type="url" placeholder="https://…"></label>
+          </div>
+          <label>Areas of focus<input name="focus" type="text" maxlength="300" placeholder="Separate with commas: Check-ups, Blood pressure"></label>
+          <label>Education<input name="education" type="text" maxlength="160"></label>
+          <label>Short bio<textarea name="bio" rows="4" maxlength="800"></textarea></label>
+
+          <div class="manage-form-actions">
+            <button class="button button-dark" type="submit" id="saveBtn">Add doctor</button>
+            <button class="button button-outline" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
+          </div>
+          <p class="manage-hint">Fields marked * are required.</p>
+        </form>
+      </section>
+
+      <section class="manage-table-wrap" aria-labelledby="tableTitle">
+        <div class="manage-table-heading">
+          <div><p class="eyebrow">Database</p><h2 id="tableTitle">All doctors <span id="doctorCount"></span></h2></div>
+          <button class="button button-small button-outline" type="button" id="reloadBtn">Reload</button>
+        </div>
+        <div class="manage-table-scroll">
+          <table class="manage-table">
+            <thead><tr><th scope="col">Doctor</th><th scope="col">Specialty</th><th scope="col">Clinic</th><th scope="col">Years</th><th scope="col">Rating</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="doctorRows"><tr><td colspan="6" class="manage-empty">Loading doctors…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="simple-footer"><span>© 2026 Haven Care. Made with care.</span><a href="index.html">Return home ↑</a></footer>
+</body>
+</html>
