@@ -6,7 +6,7 @@
   const SESSION_KEY = 'haven-session'
   const USERS_KEY = 'haven-users'
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-  const doctors = window.HAVEN_DOCTORS || []
+  let doctors = [] // filled from the API by loadDoctors()
 
   const read = (key, fallback) => {
     try {
@@ -70,13 +70,46 @@
   }
   const params = new URLSearchParams(location.search)
   setSelect(specialty, params.get('specialty'))
-  syncDoctorOptions()
-  setSelect(doctorSelect, params.get('doctor'))
-  const chosen = doctorByName(doctorSelect.value)
-  if (chosen && !specialty.value) {
-    specialty.value = chosen.specialty
+
+  const applyDoctorFromLink = () => {
     syncDoctorOptions()
+    setSelect(doctorSelect, params.get('doctor'))
+    const chosen = doctorByName(doctorSelect.value)
+    if (chosen && !specialty.value) {
+      specialty.value = chosen.specialty
+      syncDoctorOptions()
+    }
   }
+
+  // ---------- Doctor list from the API ----------
+  const doctorNote = document.querySelector('#doctorListNote')
+  const setNote = (text) => {
+    if (!doctorNote) return
+    doctorNote.textContent = text
+    doctorNote.hidden = !text
+  }
+
+  async function loadDoctors() {
+    doctorSelect.disabled = true
+    setNote('Loading doctors…')
+    try {
+      doctors = await window.api.get('/doctors')
+      doctorSelect.querySelectorAll('option:not([value=""])').forEach((o) => o.remove())
+      doctors.forEach((d) => {
+        const option = new Option(d.name, d.name)
+        option.dataset.specialty = d.specialty
+        doctorSelect.add(option)
+      })
+      setNote('')
+    } catch {
+      doctors = []
+      setNote('We couldn’t load the doctor list. You can still book with “Any available doctor”.')
+    } finally {
+      doctorSelect.disabled = false
+      applyDoctorFromLink()
+    }
+  }
+  loadDoctors()
 
   // ---------- Pre-fill contact details for a signed-in patient ----------
   const session = getSession()
@@ -102,7 +135,7 @@
       let timeMsg = ''
       if (d && date.value) {
         const day = DAYS[new Date(`${date.value}T00:00:00`).getDay()]
-        if (!d.days.includes(day))
+        if (d.days && !d.days.includes(day)) // doctors added without working days accept any day
           dateMsg = `${d.name} is available ${d.days}. Please choose one of those days.`
         else if (
           getBookings().some(

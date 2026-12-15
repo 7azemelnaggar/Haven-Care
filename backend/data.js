@@ -1,5 +1,5 @@
 // Starter doctors for the database. `npm run seed` loads these into MongoDB (see seed.js).
-// The first six match the Phase 1 profiles in frontend/doctors-data.js; the rest are new.
+// The first six are the doctors from the Phase 1 site; the rest are new.
 // Specialties and clinics use the same values as the site's filters and booking form:
 //   specialties: Primary care, Cardiology, Family medicine
 //   clinics:     Brooklyn Heights, Park Slope, Fort Greene

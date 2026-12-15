@@ -56,16 +56,12 @@
       const specialty = form.elements.specialty
         ? form.elements.specialty.value
         : ''
-      const doctorSpecialty = {
-        'Dr. Maya Patel': 'Primary care',
-        'Dr. Daniel Brooks': 'Cardiology',
-        'Dr. Elena Rivera': 'Family medicine',
-        'Dr. Samir Chen': 'Primary care',
-        'Dr. Amelia Stone': 'Cardiology',
-        'Dr. Noah Williams': 'Family medicine',
-      }
+      // booking.js stores each doctor's specialty on its <option> (loaded from the API)
+      const select = form.elements.doctor
+      const option = select && select.selectedOptions ? select.selectedOptions[0] : null
+      const doctorSpecialty = option ? option.dataset.specialty : ''
       if (!v || !specialty || specialty === 'Not sure yet') return ''
-      return doctorSpecialty[v] === specialty
+      return !doctorSpecialty || doctorSpecialty === specialty
         ? ''
         : `${v} does not work in ${specialty}. Choose a matching doctor or "Any available doctor".`
     },

@@ -37,42 +37,7 @@
     });
   }
 
-  const filters = document.querySelectorAll(".filter-button");
-  const cards = document.querySelectorAll(".doctor-card");
-  const search = document.querySelector("#doctorSearch");
-  let activeFilter = "all";
-  const specialtyFilters = {
-    primary: "Primary care",
-    heart: "Cardiology",
-    family: "Family medicine",
-  };
-  const requestedSpecialty = new URLSearchParams(location.search).get("specialty");
-  if (requestedSpecialty && specialtyFilters[requestedSpecialty]) {
-    activeFilter = specialtyFilters[requestedSpecialty];
-    filters.forEach((button) => button.classList.toggle("selected", button.dataset.filter === activeFilter));
-  }
-
-  const filterDoctors = () => {
-    const query = search ? search.value.trim().toLowerCase() : "";
-    let visible = 0;
-    cards.forEach((card) => {
-      const matchesFilter = activeFilter === "all" || card.dataset.specialty === activeFilter;
-      const matchesQuery = !query || `${card.dataset.name} ${card.dataset.specialty}`.toLowerCase().includes(query);
-      const show = matchesFilter && matchesQuery;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-    const emptyState = document.querySelector(".empty-state");
-    if (emptyState) emptyState.hidden = visible > 0;
-  };
-
-  filterDoctors();
-  filters.forEach((button) => button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    filters.forEach((filter) => filter.classList.toggle("selected", filter === button));
-    filterDoctors();
-  }));
-  if (search) search.addEventListener("input", filterDoctors);
+  // The doctors list (search and specialty filter) lives in doctors.js.
 
   const appointmentForm = document.querySelector("#appointmentForm");
   if (appointmentForm) {

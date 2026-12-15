@@ -7,7 +7,7 @@ Built with plain HTML, CSS and JavaScript only.
 PAGES
 index.html            Landing page rebuilt from the Premium Stays Figma frame: 1280 x 4888 px, light + dark theme (moon/sun button, bottom-right)
 doctors.html          Doctor list with search and specialty filter
-doctor.html?id=...    Doctor profile (data in doctors-data.js)
+doctor.html?id=...    Doctor profile, loaded from the API by database id
 appointment.html      Appointment request form (validation, availability checks)
 my-appointments.html  Signed-in patient's requests, with cancel
 login.html / register.html / forgot-password.html
@@ -17,10 +17,10 @@ legal.html            Privacy, terms and accessibility
 FILES
 landing.css / landing.js  Landing page styles (Figma coordinates) and testimonial slider; fonts/ holds the bundled web fonts
 styles.css            Shared styles for the inner pages    pages.css  Styles for the extra pages
-script.js             Theme, menu, doctor filter, header sign-in state
+script.js             Theme, menu, header sign-in state
 validation.js         Form validation (name, email, Egyptian mobile, password, date, doctor/specialty)
 auth.js               Register / login / forgot password   booking.js  Appointment form logic
-my-appointments.js    Patient dashboard                   doctor.js / doctors-data.js  Doctor profiles
+my-appointments.js    Patient dashboard                   doctors.js / doctor.js  Doctor list and profile (API)
 
 DEMO NOTES
 Everything is stored in the browser (localStorage / sessionStorage); there is no server or database.

@@ -182,6 +182,21 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .doctor-meta b { color: var(--ink); }
 .doctor-meta a { color: var(--ink); font-weight: 600; }
 .empty-state { color: var(--muted); padding: 35px; text-align: center; }
+.empty-state[hidden] { display: none; }
+.empty-state p { margin: 0 0 18px; }
+.error-state p { color: var(--ink); }
+.doctor-status { color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 16px; min-height: 1.2em; }
+.doctor-photo-placeholder { align-items: center; aspect-ratio: 1.12 / 1; background: var(--surface-alt); color: var(--gold-deep); display: flex; font-family: var(--serif, serif); font-size: 54px; justify-content: center; width: 100%; }
+/* loading placeholders */
+.doctor-card.is-skeleton .skeleton-photo,
+.doctor-card.is-skeleton .skeleton-line { animation: skeleton-pulse 1.2s ease-in-out infinite; background: var(--surface-alt); }
+.doctor-card.is-skeleton .skeleton-photo { aspect-ratio: 1.12 / 1; width: 100%; }
+.doctor-card.is-skeleton .skeleton-line { display: block; height: 11px; margin-bottom: 12px; width: 80%; }
+.doctor-card.is-skeleton .skeleton-line.short { width: 35%; height: 9px; }
+.doctor-card.is-skeleton .skeleton-line.title { height: 24px; width: 65%; }
+.doctor-card.is-skeleton .skeleton-line.meta { margin: 22px 0 0; width: 100%; }
+@keyframes skeleton-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .doctor-card.is-skeleton .skeleton-photo, .doctor-card.is-skeleton .skeleton-line { animation: none; } }
 .location-strip { align-items: center; background: var(--surface-alt); display: flex; justify-content: space-between; margin-bottom: 100px; padding: 50px 60px; }
 .location-strip h2 { font-size: 34px; margin-bottom: 10px; }
 .location-strip p:last-child { color: var(--muted); font-size: 12px; margin: 0; }
@@ -328,7 +343,8 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .doctor-search h2 { font-size: 32px; }
   .doctor-grid { gap: 16px; grid-template-columns: 1fr; }
   .doctor-card { display: grid; grid-template-columns: 120px 1fr; }
-  .doctor-card > img { aspect-ratio: auto; height: 100%; min-height: 200px; }
+  .doctor-card > img, .doctor-photo-placeholder, .doctor-card.is-skeleton .skeleton-photo { aspect-ratio: auto; height: 100%; min-height: 200px; }
+  .doctor-photo-placeholder { font-size: 36px; }
   .doctor-card-body { padding: 18px 14px; }
   .doctor-card h3 { font-size: 20px; }
   .doctor-card-body > p:not(.eyebrow) { font-size: 9px; }

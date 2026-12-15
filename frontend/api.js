@@ -3,6 +3,7 @@
 //         await api.post('/doctors', { name: 'Dr. ...', ... });
 //         await api.put(`/doctors/${id}`, { years: 13 });
 //         await api.del(`/doctors/${id}`);
+//         api.esc(text) -> HTML-safe text for innerHTML
 // Errors throw an Error whose message is the server's error text (err.status holds the HTTP code).
 (() => {
   const SERVER_PORT = '3000';
@@ -28,7 +29,11 @@
     return data;
   }
 
+  // Escape text before putting it into innerHTML (doctor data is editable on the manage page).
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
   window.api = {
+    esc,
     get: (path) => request('GET', path),
     post: (path, body) => request('POST', path, body),
     put: (path, body) => request('PUT', path, body),

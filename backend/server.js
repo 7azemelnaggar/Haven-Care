@@ -37,14 +37,17 @@ const notFound = (res) => res.status(404).json({ error: 'Doctor not found' });
 // ----- doctors API -----
 
 // GET /api/doctors — all doctors, with optional filters:
-//   ?specialty=Cardiology   ?clinic=Park Slope   ?q=maya (name search)   ?minRating=4.5
+//   ?specialty=Cardiology   ?clinic=Park Slope   ?q=maya (name or specialty search)   ?minRating=4.5
 app.get('/api/doctors', async (req, res) => {
   const { specialty, clinic, q, minRating } = req.query;
   const filter = {};
 
   if (specialty) filter.specialty = new RegExp(`^${escapeRegex(specialty)}$`, 'i');
   if (clinic) filter.clinic = new RegExp(`^${escapeRegex(clinic)}$`, 'i');
-  if (q) filter.name = new RegExp(escapeRegex(q), 'i');
+  if (q && q.trim()) {
+    const pattern = new RegExp(escapeRegex(q.trim()), 'i');
+    filter.$or = [{ name: pattern }, { specialty: pattern }];
+  }
   if (minRating !== undefined) {
     const value = Number(minRating);
     if (Number.isNaN(value)) return res.status(400).json({ error: 'minRating must be a number' });
