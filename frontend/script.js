@@ -45,12 +45,7 @@
     const today = new Date();
     const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     dateInput.min = localToday;
-    appointmentForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!appointmentForm.reportValidity()) return;
-      appointmentForm.hidden = true;
-      document.querySelector(".form-success").hidden = false;
-    });
+    // Submitting (sending to the API and showing the success screen) lives in booking.js.
   }
 
   // Sign-in form handling lives in auth.js

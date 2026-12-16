@@ -34,11 +34,12 @@
     <p class="ps-t ps-about-p" style="left:677px;top:885.3px;width:520px">At our core, we believe that every visit deserves a place that feels like home. with a passion for quality and personalized care, we carefully match you with doctors who suit every patient’s needs, from routine check-ups to specialist treatment. our commitment is to provide not just an appointment, but an experience where you feel heard, supported, and truly cared for at every step of your health journey, today and for years to come.</p>
   </section>
 
-  <section class="ps-cards" aria-label="Departments">
-    <a class="ps-card" href="doctors.html?specialty=primary" style="left:75px"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=508&h=746&q=80" alt="Doctor talking with a patient" width="254" height="373"><span>Primary care</span></a>
-    <a class="ps-card" href="doctors.html?specialty=heart" style="left:367px"><img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&w=508&h=746&q=80" alt="Cardiology consultation" width="254" height="373"><span>Cardiology</span></a>
-    <a class="ps-card" href="doctors.html?specialty=family" style="left:659px"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=508&h=746&q=80" alt="Physician caring for a patient" width="254" height="373"><span>Family</span></a>
-    <a class="ps-card" href="doctors.html" style="left:951px"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=508&h=746&q=80" alt="Our care team" width="254" height="373"><span>Our team</span></a>
+  <!-- Filled by landing.js from GET /api/doctors: one card per specialty, plus "Our team". -->
+  <section class="ps-cards" id="psCards" aria-label="Departments" aria-busy="true">
+    <div class="ps-card" style="left:75px"></div>
+    <div class="ps-card" style="left:367px"></div>
+    <div class="ps-card" style="left:659px"></div>
+    <div class="ps-card" style="left:951px"></div>
   </section>
 
   <section id="services" aria-labelledby="services-title">
@@ -95,6 +96,6 @@
   </footer>
 </div>
 <button class="theme-toggle ps-theme" aria-label="Switch to dark theme" title="Toggle light and dark theme"><span>☾</span></button>
-<script src="script.js" defer></script><script src="landing.js" defer></script>
+<script src="script.js" defer></script><script src="api.js" defer></script><script src="landing.js" defer></script>
 </body>
 </html>

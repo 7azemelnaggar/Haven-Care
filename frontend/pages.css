@@ -104,3 +104,9 @@
 .legal-page h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 14px; }
 .legal-page p, .legal-page li { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .legal-page ul { margin: 0 0 16px; padding-left: 20px; }
+
+/* Phase 2: appointments from the API */
+.appointment-photo { border-radius: 50%; display: block; height: 64px; margin-bottom: 14px; object-fit: cover; width: 64px; }
+.appointments-error { color: #b3423a; }
+.form-error { color: #b3423a; font-size: 13px; margin: 0 0 14px; }
+.my-appointments-link { margin-left: 22px; }

@@ -6,11 +6,15 @@ Web Programming course project, Third Level.
 
 ## Team
 
-| Name | Student ID | Role |
-| --- | --- | --- |
-| Hazem ElNaggar | _TBD_ | _TBD_ |
-| _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ | _TBD_ | _TBD_ |
+| Name | Student ID |
+| --- | --- |
+| Hazem ElNaggar | 2406245601 |
+| Jana ElDesouky | 2406243302 |
+| Baraa Ashraf | 2406248237 |
+| Aly Salem | 2406241881 |
+| Farah Hossam | 2406247218 |
+| Galal Mohamed | 2406241793 |
+| Ahmed Ibrahim | 240624TBD |
 
 ## Tech stack
 
@@ -21,14 +25,18 @@ Web Programming course project, Third Level.
 | Database | MongoDB with Mongoose 9 |
 | Other | `dotenv` (config), `cors`, `fetch` API (`frontend/api.js`) |
 
-Doctors are stored in MongoDB. The doctors list, the profile page and the appointment form's doctor list all load them from the API, and show a loading state while they wait and a message if the request fails. Patient accounts and appointment requests are still stored in the browser (`localStorage` / `sessionStorage`), as in Phase 1.
+Doctors are stored in MongoDB. The landing page's department cards, the doctors list, the profile page and the appointment form's doctor list all load them from the API, and show a loading state while they wait and a message if the request fails. Appointment requests are stored in MongoDB too: the booking form sends them to the API and My Appointments loads and cancels them through it. Patient accounts are still stored in the browser (`localStorage` / `sessionStorage`), as in Phase 1.
 
 ## Project structure
 
 ```
 haven-care-phase1/
 ├── backend/
-│   ├── models/Doctor.js   Mongoose schema for doctors
+│   ├── models/            Mongoose schemas: Doctor.js, Appointment.js
+│   ├── controllers/       Appointment route handlers
+│   ├── routes/            Appointment routes (/api/appointments)
+│   ├── utils/rules.js     Booking rules (name, email, phone, date, time)
+│   ├── test/              Unit tests for the booking rules (npm test)
 │   ├── data.js            12 starter doctors
 │   ├── seed.js            Loads data.js into MongoDB
 │   ├── server.js          Express app: REST API + serves the frontend
@@ -91,11 +99,11 @@ Express serves these from `frontend/`.
 
 | Path | Page |
 | --- | --- |
-| `/` or `/index.html` | Landing page (light and dark themes) |
+| `/` or `/index.html` | Landing page (light and dark themes). The department cards are built from `GET /api/doctors`: one card per specialty, plus an "Our team" card |
 | `/doctors.html` | Doctor list from the API, with search and specialty filter (e.g. `?specialty=Cardiology&q=tan`) |
 | `/doctor.html?id=<_id>` | A doctor's profile, loaded by MongoDB `_id` |
-| `/appointment.html` | Appointment request form with validation |
-| `/my-appointments.html` | The signed-in patient's requests (can be cancelled) |
+| `/appointment.html` | Appointment request form with validation; sends the request to the API |
+| `/my-appointments.html` | The signed-in patient's requests, loaded from the API (can be cancelled) |
 | `/manage.html` | Admin page: add, edit and delete doctors in the database |
 | `/login.html`, `/register.html`, `/forgot-password.html` | Patient account pages |
 | `/about.html` | About, locations, FAQ and contact |
@@ -130,7 +138,21 @@ Example:
 curl.exe -X POST http://localhost:3000/api/doctors -H "Content-Type: application/json" -d '{\"name\":\"Dr. Test\",\"specialty\":\"Cardiology\",\"years\":3,\"clinic\":\"Park Slope\"}'
 ```
 
-Errors are returned as JSON, for example `{ "error": "Invalid doctor data", "details": ["Clinic is required"] }`.
+Errors are returned as JSON, for example `{ "error": "Invalid data", "details": ["Clinic is required"] }`.
+
+#### Appointments
+
+| Method | Endpoint | Description | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | `/appointments` | List appointments, newest date first, with the doctor's name, specialty, photo and clinic. `?email=` returns only that patient's bookings | 200 | 400 (bad email) |
+| POST | `/appointments` | Request an appointment (JSON body) | 201 | 400 (validation, wrong day, wrong specialty), 404 (doctor), 409 (slot taken) |
+| PATCH | `/appointments/:id/cancel` | Cancel a booking. Body: `{ "email": "..." }`, the email it was booked under | 200 | 400 (bad id, already cancelled, past date), 404 |
+
+**Appointment fields:** `doctorId`* (or `doctorName`), `date`* (`YYYY-MM-DD`, today up to one year ahead), `time`* (`Morning (8am–12pm)`, `Afternoon (12pm–4pm)` or `Evening (4pm–7pm)`), `name`* (first and last name), `phone`* (Egyptian mobile), `email`*, `specialty`, `note` (up to 300 characters), `userEmail` (the signed-in account; defaults to `email`). The server sets `status` (`Pending` or `Cancelled`), `cancelledAt` and the timestamps.
+
+Booking rules: the doctor must exist, work in the chosen specialty and work on that weekday (a doctor with no `days` accepts any day). Each doctor, date and time can hold only one Pending booking; a unique index in MongoDB enforces this even when two requests arrive at once. Cancelled bookings free the slot. A booking whose date has passed shows as Completed on My Appointments.
+
+Appointment responses use the shape `{ "success": true, "data": ... }`, or `{ "success": false, "message": "..." }` on error.
 
 ## Seed data
 
@@ -138,20 +160,43 @@ Errors are returned as JSON, for example `{ "error": "Invalid doctor data", "det
 
 ## Screenshots
 
+Each page in the light and dark theme (1280 × 860).
+
 **Landing page**
-![Landing page](docs/screenshots/index.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Landing page, light](docs/screenshots/index.png) | ![Landing page, dark](docs/screenshots/index-dark.png) |
+
+**Landing page: department cards loaded from the API**
+
+| Light | Dark |
+| --- | --- |
+| ![Department cards, light](docs/screenshots/index-cards.png) | ![Department cards, dark](docs/screenshots/index-cards-dark.png) |
 
 **Doctors list**
-![Doctors list](docs/screenshots/doctors.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Doctors list, light](docs/screenshots/doctors.png) | ![Doctors list, dark](docs/screenshots/doctors-dark.png) |
 
 **Doctor profile**
-![Doctor profile](docs/screenshots/doctor.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Doctor profile, light](docs/screenshots/doctor.png) | ![Doctor profile, dark](docs/screenshots/doctor-dark.png) |
 
 **Appointment form**
-![Appointment form](docs/screenshots/appointment.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Appointment form, light](docs/screenshots/appointment.png) | ![Appointment form, dark](docs/screenshots/appointment-dark.png) |
 
 **Manage doctors (admin, connected to MongoDB)**
-![Manage doctors](docs/screenshots/manage.png)
+
+| Light | Dark |
+| --- | --- |
+| ![Manage doctors, light](docs/screenshots/manage.png) | ![Manage doctors, dark](docs/screenshots/manage-dark.png) |
 
 ## Notes
 

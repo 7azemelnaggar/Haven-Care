@@ -20,9 +20,9 @@ styles.css            Shared styles for the inner pages    pages.css  Styles for
 script.js             Theme, menu, header sign-in state
 validation.js         Form validation (name, email, Egyptian mobile, password, date, doctor/specialty)
 auth.js               Register / login / forgot password   booking.js  Appointment form logic
-my-appointments.js    Patient dashboard                   doctors.js / doctor.js  Doctor list and profile (API)
+my-appointments.js    Patient dashboard (API)                  doctors.js / doctor.js  Doctor list and profile (API)
 
 DEMO NOTES
-Everything is stored in the browser (localStorage / sessionStorage); there is no server or database.
+Doctors and appointment requests are stored in MongoDB through the Express API (see README.md). Patient accounts are still stored in the browser (localStorage / sessionStorage).
 Do not enter real patient information. Passwords are stored hashed (SHA-256) but this is still a front-end demo.
-Cancelled requests stay in storage with status "Cancelled"; requests whose date has passed show as "Completed".
+Cancelled requests stay in the database with status "Cancelled"; requests whose date has passed show as "Completed".

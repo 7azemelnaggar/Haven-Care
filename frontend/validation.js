@@ -63,7 +63,7 @@
       if (!v || !specialty || specialty === 'Not sure yet') return ''
       return !doctorSpecialty || doctorSpecialty === specialty
         ? ''
-        : `${v} does not work in ${specialty}. Choose a matching doctor or "Any available doctor".`
+        : `${v} does not work in ${specialty}. Please choose a doctor who does.`
     },
     note: (v) =>
       v.length > 300 ? 'Please keep your note under 300 characters.' : '',

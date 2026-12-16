@@ -3,6 +3,7 @@
 //         await api.post('/doctors', { name: 'Dr. ...', ... });
 //         await api.put(`/doctors/${id}`, { years: 13 });
 //         await api.del(`/doctors/${id}`);
+//         await api.patch(`/appointments/${id}/cancel`, { email });
 //         api.esc(text) -> HTML-safe text for innerHTML
 // Errors throw an Error whose message is the server's error text (err.status holds the HTTP code).
 (() => {
@@ -21,7 +22,8 @@
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
-      const message = (data && (data.details ? `${data.error}: ${data.details.join(', ')}` : data.error)) || `Request failed (${response.status})`;
+      // Doctors routes send { error, details }; appointments routes send { success: false, message }.
+      const message = (data && (data.details ? `${data.error}: ${data.details.join(', ')}` : data.error || data.message)) || `Request failed (${response.status})`;
       const error = new Error(message);
       error.status = response.status;
       throw error;
@@ -37,6 +39,7 @@
     get: (path) => request('GET', path),
     post: (path, body) => request('POST', path, body),
     put: (path, body) => request('PUT', path, body),
+    patch: (path, body) => request('PATCH', path, body),
     del: (path) => request('DELETE', path),
   };
 })();

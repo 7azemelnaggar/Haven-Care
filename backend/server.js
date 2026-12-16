@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 const Doctor = require('./models/Doctor');
+const Appointment = require('./models/Appointment');
 
 const PORT = process.env.PORT || 3000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/haven-care';
@@ -93,6 +94,10 @@ app.delete('/api/doctors/:id', async (req, res) => {
   res.json({ message: 'Doctor deleted', doctor });
 });
 
+// ----- appointments API -----
+// GET /api/appointments?email=   POST /api/appointments   PATCH /api/appointments/:id/cancel
+app.use('/api/appointments', require('./routes/appointments'));
+
 // ----- errors -----
 
 // Unknown API route
@@ -107,7 +112,7 @@ app.use((err, req, res, next) => {
   }
   if (err.name === 'ValidationError') {
     const details = Object.values(err.errors).map((e) => e.message);
-    return res.status(400).json({ error: 'Invalid doctor data', details });
+    return res.status(400).json({ error: 'Invalid data', details });
   }
   if (err.name === 'CastError') {
     return res.status(400).json({ error: `Invalid value for ${err.path}` });
@@ -119,8 +124,9 @@ app.use((err, req, res, next) => {
 // ----- start -----
 mongoose
   .connect(MONGODB_URI)
-  .then(() => {
+  .then(async () => {
     console.log(`Connected to MongoDB at ${MONGODB_URI}`);
+    await Appointment.init(); // builds the unique index that blocks double-booking a slot
     app.listen(PORT, () => console.log(`Haven Care running at http://localhost:${PORT}`));
   })
   .catch((err) => {

@@ -2,7 +2,6 @@
   const form = document.querySelector('#appointmentForm')
   if (!form) return
 
-  const BOOKINGS_KEY = 'haven-appointments'
   const SESSION_KEY = 'haven-session'
   const USERS_KEY = 'haven-users'
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -15,7 +14,6 @@
       return fallback
     }
   }
-  const getBookings = () => read(BOOKINGS_KEY, [])
   const getSession = () => {
     try {
       return JSON.parse(
@@ -103,7 +101,7 @@
       setNote('')
     } catch {
       doctors = []
-      setNote('We couldn’t load the doctor list. You can still book with “Any available doctor”.')
+      setNote('We couldn’t load the doctor list. Please refresh the page to try again.')
     } finally {
       doctorSelect.disabled = false
       applyDoctorFromLink()
@@ -120,7 +118,7 @@
     if (!phone.value && account) phone.value = account.phone || ''
   }
 
-  // ---------- Availability checks (run before the success screen) ----------
+  // ---------- Working-day check (runs before sending; the server checks taken slots) ----------
   const clearAvailability = () => {
     date.setCustomValidity('')
     time.setCustomValidity('')
@@ -132,27 +130,13 @@
     (event) => {
       const d = doctorByName(doctorSelect.value)
       let dateMsg = ''
-      let timeMsg = ''
       if (d && date.value) {
         const day = DAYS[new Date(`${date.value}T00:00:00`).getDay()]
         if (d.days && !d.days.includes(day)) // doctors added without working days accept any day
           dateMsg = `${d.name} is available ${d.days}. Please choose one of those days.`
-        else if (
-          getBookings().some(
-            (b) =>
-              b.status !== 'Cancelled' &&
-              b.doctor === d.name &&
-              b.date === date.value &&
-              b.time === time.value,
-          )
-        ) {
-          timeMsg =
-            'That time has already been requested. Please choose another time or day.'
-        }
       }
       date.setCustomValidity(dateMsg)
-      time.setCustomValidity(timeMsg)
-      if (dateMsg || timeMsg) {
+      if (dateMsg) {
         event.preventDefault()
         event.stopImmediatePropagation()
         form.reportValidity()
@@ -161,35 +145,55 @@
     true,
   )
 
-  // ---------- Save the booking and show a summary ----------
-  form.addEventListener('submit', () => {
-    if (!form.checkValidity()) return
-    const reference = `HC-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
-    const booking = {
-      id: reference,
-      createdAt: new Date().toISOString(),
-      specialty: specialty.value,
-      doctor: doctorSelect.value,
-      date: date.value,
-      time: time.value,
-      name: name.value.trim().replace(/\s+/g, ' '),
-      phone: phone.value.replace(/[\s\-()]/g, ''),
-      email: email.value.trim().toLowerCase(),
-      note: form.elements.note.value.trim(),
-      userEmail: session ? session.email : null,
-      status: 'Pending',
-    }
-    try {
-      localStorage.setItem(
-        BOOKINGS_KEY,
-        JSON.stringify([...getBookings(), booking]),
-      )
-    } catch {
-      /* storage unavailable: the summary is still shown */
-    }
+  // ---------- Send the booking to the API and show a summary ----------
+  const submitButton = form.querySelector('.form-submit')
+  const errorBox = form.querySelector('.form-error')
+  const showError = (text) => {
+    if (!errorBox) return window.alert(text)
+    errorBox.textContent = text
+    errorBox.hidden = !text
+  }
+  form.addEventListener('input', () => showError(''))
 
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (!form.checkValidity()) return
+    const chosen = doctorByName(doctorSelect.value)
+    if (!chosen) return showError('Please choose a doctor from the list.')
+
+    showError('')
+    submitButton.disabled = true
+    try {
+      const { data: booking } = await window.api.post('/appointments', {
+        doctorId: chosen._id,
+        specialty: specialty.value,
+        date: date.value,
+        time: time.value,
+        name: name.value,
+        phone: phone.value,
+        email: email.value,
+        note: form.elements.note.value,
+        userEmail: session ? session.email : '', // empty: the server uses the contact email
+      })
+      showSuccess(booking)
+    } catch (error) {
+      if (error.status === 409) {
+        // Slot already taken: point at the time field like the other checks do.
+        time.setCustomValidity(error.message)
+        form.reportValidity()
+      } else {
+        showError(error.message)
+      }
+    } finally {
+      submitButton.disabled = false
+    }
+  })
+
+  function showSuccess(booking) {
     const success = document.querySelector('.form-success')
+    form.hidden = true
     if (!success) return
+    success.hidden = false
     let list = success.querySelector('.booking-summary')
     if (!list) {
       list = document.createElement('dl')
@@ -207,8 +211,8 @@
       },
     )
     ;[
-      ['Reference', booking.id],
-      ['Doctor', booking.doctor || 'Any available doctor'],
+      ['Reference', `HC-${booking._id.slice(-6).toUpperCase()}`], // same reference My Appointments shows
+      ['Doctor', booking.doctor?.name || doctorSelect.value],
       ['Specialty', booking.specialty],
       ['Date', prettyDate],
       ['Time', booking.time],
@@ -221,5 +225,12 @@
       row.append(dt, dd)
       list.append(row)
     })
-  })
+    if (session && !success.querySelector('.my-appointments-link')) {
+      const link = document.createElement('a')
+      link.className = 'text-link my-appointments-link'
+      link.href = 'my-appointments.html'
+      link.textContent = 'View my appointments →'
+      success.append(link)
+    }
+  }
 })()
