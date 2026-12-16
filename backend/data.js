@@ -189,4 +189,16 @@ const doctors = [
   },
 ];
 
-module.exports = doctors;
+// Patient testimonials for the landing page slider (Review model). seed.js turns `monthsAgo`
+// into a real date, so the slider's "3 months ago" labels stay correct whenever you seed.
+const avatar = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=150&h=150&q=80`;
+
+const reviews = [
+  { name: 'Olivia', visits: 12, rating: 5, monthsAgo: 3, avatar: '', text: 'Booking was simple and the whole team made me feel welcome from the very first minute.' },
+  { name: 'James', visits: 9, rating: 5, monthsAgo: 4, avatar: '', text: 'My doctor explained every step clearly, and I left feeling calm and fully looked after.' },
+  { name: 'Stephen', visits: 27, rating: 5, monthsAgo: 6, avatar: avatar('1500648767791-00dcc994a43e'), text: 'The care was impeccable, the staff were attentive, and the clinic was incredibly comfortable' },
+  { name: 'Robert', visits: 27, rating: 5, monthsAgo: 6, avatar: avatar('1622253692010-333f2da6031d'), text: 'The attention to detail in my visit and the welcoming atmosphere made my care memorable.' },
+  { name: 'Amara', visits: 15, rating: 5, monthsAgo: 8, avatar: '', text: 'Our whole family trusts this team, and we always feel properly listened to and looked after.' },
+];
+
+module.exports = { doctors, reviews };

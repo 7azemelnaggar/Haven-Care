@@ -14,7 +14,7 @@ Web Programming course project, Third Level.
 | Aly Salem | 2406241881 |
 | Farah Hossam | 2406247218 |
 | Galal Mohamed | 2406241793 |
-| Ahmed Ibrahim | 240624TBD |
+| Ahmed Ibrahim | 2406242981 |
 
 ## Tech stack
 
@@ -25,21 +25,19 @@ Web Programming course project, Third Level.
 | Database | MongoDB with Mongoose 9 |
 | Other | `dotenv` (config), `cors`, `fetch` API (`frontend/api.js`) |
 
-Doctors are stored in MongoDB. The landing page's department cards, the doctors list, the profile page and the appointment form's doctor list all load them from the API, and show a loading state while they wait and a message if the request fails. Appointment requests are stored in MongoDB too: the booking form sends them to the API and My Appointments loads and cancels them through it. Patient accounts are still stored in the browser (`localStorage` / `sessionStorage`), as in Phase 1.
+Doctors are stored in MongoDB. The landing page's department cards, the doctors list, the profile page and the appointment form's doctor list all load them from the API, and show a loading state while they wait and a message if the request fails. The landing page's testimonials come from a `reviews` collection. Appointment requests are stored in MongoDB too: the booking form sends them to the API and My Appointments loads and cancels them through it. Patient accounts are still stored in the browser (`localStorage` / `sessionStorage`), as in Phase 1.
 
 ## Project structure
 
 ```
 haven-care-phase1/
 ├── backend/
-│   ├── models/            Mongoose schemas: Doctor.js, Appointment.js
-│   ├── controllers/       Appointment route handlers
-│   ├── routes/            Appointment routes (/api/appointments)
+│   ├── models/            Mongoose schemas: Doctor.js, Appointment.js, Review.js
 │   ├── utils/rules.js     Booking rules (name, email, phone, date, time)
 │   ├── test/              Unit tests for the booking rules (npm test)
-│   ├── data.js            12 starter doctors
+│   ├── data.js            12 starter doctors and 5 patient reviews
 │   ├── seed.js            Loads data.js into MongoDB
-│   ├── server.js          Express app: REST API + serves the frontend
+│   ├── server.js          Express app: every API route + serves the frontend
 │   └── .env.example       Template for backend/.env
 ├── frontend/              HTML pages, CSS, JS and fonts
 └── docs/screenshots/      Images used in this README
@@ -68,7 +66,7 @@ haven-care-phase1/
    Copy-Item .env.example .env
    ```
 
-4. **Seed the database** with the 12 starter doctors. This deletes any doctors already in the collection first:
+4. **Seed the database** with the 12 starter doctors and 5 patient reviews. This deletes any doctors and reviews already in the database first (appointments are kept):
 
    ```powershell
    npm run seed
@@ -99,7 +97,7 @@ Express serves these from `frontend/`.
 
 | Path | Page |
 | --- | --- |
-| `/` or `/index.html` | Landing page (light and dark themes). The department cards are built from `GET /api/doctors`: one card per specialty, plus an "Our team" card |
+| `/` or `/index.html` | Landing page (light and dark themes). The department cards are built from `GET /api/doctors`: one card per specialty, plus an "Our team" card. The testimonials slider loads `GET /api/reviews` |
 | `/doctors.html` | Doctor list from the API, with search and specialty filter (e.g. `?specialty=Cardiology&q=tan`) |
 | `/doctor.html?id=<_id>` | A doctor's profile, loaded by MongoDB `_id` |
 | `/appointment.html` | Appointment request form with validation; sends the request to the API |
@@ -154,9 +152,17 @@ Booking rules: the doctor must exist, work in the chosen specialty and work on t
 
 Appointment responses use the shape `{ "success": true, "data": ... }`, or `{ "success": false, "message": "..." }` on error.
 
+#### Reviews
+
+| Method | Endpoint | Description | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | `/reviews` | List the patient reviews shown in the landing page's testimonials slider, in slider order | 200 | — |
+
+**Review fields:** `name`*, `role` (default `Patient`), `visits`* (≥ 1), `rating`* (1–5), `text`* (up to 200 characters), `avatar` (photo URL; empty shows the first letter of the name), `date`* (when it was written; the page shows it as "6 months ago"), `order` (position in the slider).
+
 ## Seed data
 
-`backend/data.js` contains 12 doctors: 4 each in Primary care, Cardiology and Family medicine, spread across the Brooklyn Heights, Park Slope and Fort Greene clinics. The first six are the doctors from the Phase 1 site. `npm run seed` replaces everything in the `doctors` collection with this list. It runs the schema validators, so invalid data stops the seed with an error.
+`backend/data.js` contains 12 doctors and 5 patient reviews. The doctors are 4 each in Primary care, Cardiology and Family medicine, spread across the Brooklyn Heights, Park Slope and Fort Greene clinics. The first six are the doctors from the Phase 1 site. The reviews use `monthsAgo` instead of a fixed date, so seed.js stores a date that many months before the day you seed. `npm run seed` replaces everything in the `doctors` and `reviews` collections with these lists. It runs the schema validators, so invalid data stops the seed with an error.
 
 ## Screenshots
 
@@ -200,5 +206,5 @@ Each page in the light and dark theme (1280 × 860).
 
 ## Notes
 
-- This is a student demo. Don't enter real patient information. Passwords are hashed with SHA-256 in the browser, which is not production security.
+- This is a demo. Don't enter real patient information. Passwords are hashed with SHA-256 in the browser, which is not production security.
 - `manage.html` has no login yet, so anyone who can open the site can edit doctors.
